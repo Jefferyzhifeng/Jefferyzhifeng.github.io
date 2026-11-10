@@ -1449,6 +1449,8 @@ redirect_from:
 <div class="news-card news-fade">
   <div class="news-scroll">
     <ul class="news-list">
+      <li><em>2026.09</em>🎉 <a href="http://www.zj.xinhuanet.com/20260923/b8e73fae78cb4474b0b15eaa45cf3442/c.html">AntAngelMed 2.0</a> (124B) is released, achieving a 14.67 intelligence-to-efficiency ratio. Congratulations to my teammates!</li>
+      <li><em>2026.06</em>🎉 One paper is accepted by CVPRW 2026, Congratulations to Qiuhai.</li>
       <li><em>2026.04</em>🎉 One paper is accepted by ICML 2026, Congratulations to Xingyue.</li>
       <li><em>2026.01</em>🎉 One paper is accepted by <a href="https://jefferyzhifeng.github.io">ICASSP 2026</a>, Congratulations to Lubing.</li>
       <li><em>2025.11</em>🎉 Awarded the <a href="https://jefferyzhifeng.github.io">China National Scholarship</a> (Ranking 3/183).</li>
