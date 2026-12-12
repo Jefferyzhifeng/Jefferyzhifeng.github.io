@@ -38,57 +38,39 @@
 /* 入场动画已移除：内容首屏立即可见，避免一打开网页出现空白渐入的等待感 */
 
 
-.about-card{
-  margin-top:0.7rem;
-  border:1px solid rgba(99,102,241,0.12);
-  border-radius:20px;
-  background:linear-gradient(170deg, rgba(99,102,241,0.07) 0%, rgba(255,255,255,1) 40%);
-  box-shadow:0 14px 40px rgba(17,24,39,0.09), 0 0 0 1px rgba(99,102,241,0.03);
-  padding:2rem 2.1rem;
-  position:relative;
-  overflow:hidden;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+.about-card, .news-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
 }
 
-.about-card:hover {
-  transform: translateY(-4px);
-  box-shadow:0 20px 50px rgba(17,24,39,0.15), 0 0 0 1px rgba(99,102,241,0.1);
+.about-card {
+  margin-top: 0.7rem;
+  border-radius: 20px;
+  padding: 1.55rem clamp(1.1rem, 3vw, 1.7rem);
 }
-.about-card::before{
-  content:"";
-  position:absolute;
-  top:-80px; right:-100px;
-  width:300px; height:300px;
-  background:radial-gradient(circle, rgba(99,102,241,0.15), rgba(99,102,241,0.00) 70%);
-  pointer-events:none;
+
+.about-card-title {
+  font-size: 2.1rem;
+  font-weight: 850;
+  margin: 0;
+  color: var(--heading);
+  letter-spacing: -0.02em;
 }
-.about-card::after{
-  content:"";
-  position:absolute;
-  bottom:-60px; left:-60px;
-  width:200px; height:200px;
-  background:radial-gradient(circle, rgba(37,99,235,0.10), rgba(37,99,235,0.00) 70%);
-  pointer-events:none;
+
+.about-card-line {
+  height: 3px;
+  width: 3.25rem;
+  border-radius: 3px;
+  background: var(--accent);
+  margin-top: 0.35rem;
 }
-.about-card-header{display:flex; align-items:center; gap:1rem; margin-bottom:1.3rem;}
-.about-card-title{
-  font-size:2.1rem; font-weight:850; margin:0; color:#0f172a; letter-spacing:-0.02em;
-  position:relative;
-}
-.about-card-line{
-  height:4px; width:80px; border-radius:999px;
-  background:linear-gradient(90deg, #6366f1, #2563eb, #06b6d4);
-  margin-top:0.25rem;
-}
-.about-grid{display:grid; grid-template-columns:1fr; gap:1.5rem;}
-.about-left p{margin:0 0 0.85rem 0; line-height:1.85; color:#334155; font-size:1.02rem;}
-.about-left a{color:#2563eb; text-decoration:none; transition:color 0.2s;}
-.about-left a:hover{color:#1d4ed8; text-decoration:underline;}
+
 .research-interests {
   margin-top: 1rem;
   padding: 0.85rem 1.05rem;
-  border: 1px solid var(--border);
-  border-radius: 14px;
+  border: 1px solid var(--blue-border);
+  border-radius: 12px;
   background: var(--bg-soft);
 }
 
@@ -104,14 +86,13 @@
   color: var(--text-secondary);
   font-size: 0.97rem;
   line-height: 1.6;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 0.4rem 1.5rem;
 }
 
 .research-interests li {
   margin: 0;
-}
-
-.research-interests li + li {
-  margin-top: 0.35rem;
 }
 
 .research-interests li::marker {
@@ -122,53 +103,39 @@
   color: var(--text-strong);
 }
 
-.about-pill{
-  margin-top:1rem;
-  display:inline-flex; align-items:center; gap:0.5rem;
-  padding:0.38rem 0.75rem;
-  border-radius:999px;
-  font-weight:750; font-size:0.92rem;
-  color:#B42318;
-  background:rgba(180,35,24,0.07);
-  border:1px solid rgba(180,35,24,0.16);
-  transition:all 0.2s ease;
+.about-pill {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  margin-top: 1rem;
+  padding: 0.7rem 1.05rem;
+  border: 1px solid var(--status-border);
+  border-radius: 12px;
+  background: var(--status-bg);
+  color: var(--status-fg);
+  font-weight: 600;
+  font-size: 0.94rem;
+  line-height: 1.6;
 }
-.about-pill:hover{background:rgba(180,35,24,0.12); transform:translateY(-1px);}
-.about-pill::before{
-  content:"";
-  display:inline-block;
-  width:7px; height:7px;
-  border-radius:50%;
-  background:#ef4444;
-  box-shadow:0 0 6px rgba(239,68,68,0.5);
-  animation:pulse-dot 2s infinite ease-in-out;
+
+.about-pill::before {
+  content: "";
+  flex: 0 0 0.5rem;
+  height: 0.5rem;
+  margin-top: calc(0.8em - 0.25rem);
+  border-radius: 50%;
+  background: currentColor;
 }
-@keyframes pulse-dot{
-  0%, 100%{opacity:1; transform:scale(1);}
-  50%{opacity:0.6; transform:scale(0.85);}
+
+.about-philosophy {
+  margin-top: 1.15rem;
+  border-left: 3px solid var(--blue-border);
+  padding-left: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  font-size: 0.94rem;
+  font-style: italic;
 }
-.about-philosophy{
-  margin-top:1rem;
-  padding:0.85rem 1.15rem 0.85rem 1.85rem;
-  border-radius:12px;
-  border:1px solid rgba(99,102,241,0.15);
-  background:linear-gradient(135deg, rgba(99,102,241,0.06), rgba(139,92,246,0.06));
-  line-height:1.6;
-  color:#0f172a;
-  font-size:0.92rem;
-  font-style:italic;
-  position:relative;
-}
-.about-philosophy::before{
-  content:"\201C";
-  position:absolute;
-  top:-2px; left:6px;
-  font-size:2.2rem;
-  color:rgba(99,102,241,0.18);
-  font-family:Georgia, serif;
-  line-height:1;
-}
-.about-philosophy strong{color:#4f46e5;}
 
 /* ===============================
    Section titles
@@ -183,13 +150,10 @@
 /* ===============================
    News card
    =============================== */
-.news-card{
-  margin-top:0.6rem;
-  border:1px solid rgba(0,0,0,0.10);
-  border-radius:14px;
-  background:linear-gradient(180deg, rgba(99,102,241,0.06), rgba(99,102,241,0.02));
-  box-shadow:0 6px 18px rgba(0,0,0,0.06);
-  padding:0.85rem 0.95rem;
+.news-card {
+  margin-top: 0.6rem;
+  border-radius: 16px;
+  padding: 0.85rem 0.95rem;
 }
 
 /* ===============================
@@ -297,7 +261,7 @@
 .lightbox-overlay{
   position:fixed;
   inset:0;
-  background:rgba(15,23,42,0.78);
+  background:rgba(8,18,36,0.82);
   display:none;
   align-items:center;
   justify-content:center;
@@ -361,15 +325,7 @@
 .about-grid{display:block;}
 
 /* About introduction */
-.about-card{ padding:1.55rem 1.7rem !important; }
 .about-card .about-intro{ margin:0.2rem 0 0.85rem 0 !important; font-size:1rem !important; line-height:1.7 !important; }
-
-.about-pill{ margin:0.85rem 0 0.4rem 0; }
-.about-pill--bottom{
-  display:flex;
-  margin:1.1rem 0 0.2rem 0;
-  width:fit-content;
-}
 
 /* Header right cluster: compact mail buttons + status badge */
 .about-header-meta{
@@ -512,10 +468,11 @@
     white-space: nowrap;
   }
 }
+.news-list li::marker { color: var(--accent); }
 .news-list li em{
   display:inline-block;
   min-width:4.2em;
-  color:#6b7280;
+  color:var(--text-muted);
   font-style:normal;
   font-weight:700;
   margin-right:0.45rem;
